@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Scheduler</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-mono">
+    <!-- Header -->
+    <header class="border-b border-zinc-800 bg-zinc-900/50 backdrop-blur-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold tracking-tight text-zinc-100">
+                        SMART TASK<span class="text-emerald-500">SCHEDULER</span>
+                    </h1>
+                    <p class="text-xs text-zinc-500 mt-1">DSA-POWERED SCHEDULAR</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="executeBtn" class="btn-execute">
+                        <span class="icon">▶</span>
+                        <span>EXECUTE</span>
+                    </button>
+                    <button id="undoBtn" class="btn-undo">
+                        <span class="icon">↶</span>
+                        <span>UNDO</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container mx-auto px-6 py-8 max-w-7xl">
+        <!-- Status Bar -->
+        <div id="statusBar" class="status-bar hidden mb-6">
+            <div class="status-indicator"></div>
+            <span id="statusText"></span>
+        </div>
+
+        <!-- Task Creation Panel -->
+        <section class="panel mb-8">
+            <div class="panel-header">
+                <h2 class="panel-title">CREATE_TASK</h2>
+                <div class="panel-subtitle">Initialize new task entry</div>
+            </div>
+            <div class="panel-body">
+                <form id="taskForm" class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-5">
+                        <label class="form-label">TASK_NAME</label>
+                        <input type="text" id="taskName" class="form-input" placeholder="Enter task designation..." required>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label class="form-label">PRIORITY_LEVEL</label>
+                        <select id="taskPriority" class="form-select" required>
+                            <option value="High">HIGH</option>
+                            <option value="Medium" selected>MEDIUM</option>
+                            <option value="Low">LOW</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label class="form-label">DEPENDENCY</label>
+                        <select id="dependsOn" class="form-select">
+                            <option value="">None (Independent)</option>
+                        </select>
+                    </div>
+                    <div class="md:col-span-12 flex justify-end">
+                        <button type="submit" class="btn-primary">
+                            <span class="icon">+</span>
+                            <span>ADD TASK</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Task Queue Display -->
+        <section class="panel mb-8">
+            <div class="panel-header">
+                <h2 class="panel-title">TASK_QUEUE</h2>
+                <div class="panel-subtitle">Active task registry</div>
+            </div>
+            <div class="panel-body">
+                <div class="overflow-x-auto">
+                    <table class="task-table">
+                        <thead>
+                            <tr>
+                                <th class="w-16">ID</th>
+                                <th>TASK_NAME</th>
+                                <th class="w-24">PRIORITY</th>
+                                <th class="w-28">STATUS</th>
+                                <th class="w-24">EXEC_ORDER</th>
+                                <th class="w-32">ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="taskTableBody">
+                            <tr class="empty-state">
+                                <td colspan="6" class="text-center py-12">
+                                    <div class="text-zinc-600 text-sm">
+                                        <div class="mb-2">[ NO TASKS IN QUEUE ]</div>
+                                        <div class="text-xs">Initialize first task to begin</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Execution Logs -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2 class="panel-title">EXECUTION_LOG</h2>
+                <div class="panel-subtitle">System activity trace</div>
+            </div>
+            <div class="panel-body">
+                <div id="executionLogs" class="log-container">
+                    <div class="log-entry text-zinc-600 text-sm">
+                        [ System initialized - Awaiting commands ]
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 mt-16 py-6 text-center text-xs text-zinc-600">
+        <div>POWERED BY: Queue | Stack | Topological Sort | MySQL</div>
+        <div class="mt-1">DSA Interview-Ready Architecture</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
